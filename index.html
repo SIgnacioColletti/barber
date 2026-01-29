@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbers Rosario - Barbería Premium | Rosario, Santa Fe</title>
+    <meta name="description"
+        content="Barbería premium en Rosario. Cortes profesionales, experiencia única con fútbol. Reservá tu turno.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700;800&family=Libre+Baskerville:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #E8C468;
+            --gold-dark: #B8941F;
+            --bronze: #CD7F32;
+            --black: #000000;
+            --black-light: #0D0D0D;
+            --black-card: #1A1A1A;
+            --black-hover: #252525;
+            --white: #FFFFFF;
+            --gray: #CCCCCC;
+            --gray-dark: #8A8A8A;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+            --border-radius: 12px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1.2rem 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 0.8rem 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 30% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(205, 127, 50, 0.06) 0%, transparent 50%),
+                var(--black);
+            padding-top: 80px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="%23D4AF37" opacity="0.05"/></svg>');
+            background-size: 50px 50px;
+            opacity: 0.3;
+            animation: drift 60s linear infinite;
+        }
+
+        @keyframes drift {
+            from {
+                transform: translate(0, 0);
+            }
+
+            to {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-logo {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 2rem;
+            filter: drop-shadow(0 20px 60px rgba(212, 175, 55, 0.4));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 900;
+            letter-spacing: 8px;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            line-height: 1.1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            color: var(--gray);
+            font-weight: 300;
+            letter-spacing: 6px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .hero-tagline {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--gray-dark);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+            font-weight: 400;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1.3rem 3rem;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.6);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1.3rem 3rem;
+            background: transparent;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold);
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            40% {
+                transform: translateX(-50%) translateY(-15px);
+            }
+
+            60% {
+                transform: translateX(-50%) translateY(-8px);
+            }
+        }
+
+        /* ==================== PROMO BANNER ==================== */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
+            padding: 2rem;
+            text-align: center;
+            color: var(--black);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            to {
+                left: 100%;
+            }
+        }
+
+        .promo-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .promo-banner h3 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .promo-banner p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            font-weight: 600;
+        }
+
+        /* ==================== SECTION STYLES ==================== */
+        .section {
+            padding: var(--spacing-xl) 0;
+            position: relative;
+        }
+
+        .section-dark {
+            background: var(--black-light);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .section-subtitle {
+            font-size: 0.9rem;
+            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            letter-spacing: 3px;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--gray-dark);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* ==================== SERVICES SECTION ==================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: var(--spacing-md);
+        }
+
+        .service-card {
+            background: var(--black-card);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.2);
+            background: var(--black-hover);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .service-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.8rem;
+            background: transparent;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid var(--gold);
+            border-radius: 30px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .service-cta:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateX(5px);
+        }
+
+        /* ==================== CTA BANNER ==================== */
+        .cta-banner {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(0, 0, 0, 0.5) 100%),
+                url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><path d="M0 50 Q25 30, 50 50 T100 50" stroke="%23D4AF37" stroke-width="0.5" fill="none" opacity="0.1"/></svg>');
+            padding: var(--spacing-lg) 2rem;
+            text-align: center;
+            position: relative;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .cta-banner-content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .cta-banner-content p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        /* ==================== ABOUT SECTION ==================== */
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--gold);
+            margin-bottom: 2rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .about-content p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            line-height: 1.9;
+            margin-bottom: 1.8rem;
+        }
+
+        .highlight {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* ==================== INFO CARDS ==================== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: var(--spacing-md);
+        }
+
+        .info-card {
+            background: var(--black-card);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: var(--border-radius);
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .info-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.15);
+        }
+
+        .info-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+            transition: var(--transition);
+        }
+
+        .info-card:hover .info-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .info-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .info-card p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .info-card a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .info-card a:hover {
+            color: var(--gold-light);
+            text-decoration: underline;
+        }
+
+        /* ==================== MAP SECTION ==================== */
+        .map-container {
+            max-width: 1000px;
+            margin: 2rem auto 0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            filter: grayscale(100%) invert(90%) contrast(90%);
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: var(--black-light);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: var(--spacing-lg) 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--gray-dark);
+            text-decoration: none;
+            line-height: 2;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--black-card);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--gold);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            color: var(--gray-dark);
+            font-size: 0.9rem;
+        }
+
+        /* ==================== FLOATING WHATSAPP ==================== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            z-index: 999;
+            box-shadow: 0 10px 40px rgba(37, 211, 102, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+            animation: pulse-wp 2s infinite;
+        }
+
+        @keyframes pulse-wp {
+
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: 0 10px 40px rgba(37, 211, 102, 0.5);
+            }
+
+            50% {
+                transform: scale(1.08);
+                box-shadow: 0 15px 50px rgba(37, 211, 102, 0.7);
+            }
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.15);
+            box-shadow: 0 15px 50px rgba(37, 211, 102, 0.8);
+        }
+
+        .whatsapp-float a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 968px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .hero-logo {
+                width: 150px;
+                height: 150px;
+            }
+
+            .services-grid,
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                font-size: 1.8rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            :root {
+                --spacing-xl: 4rem;
+                --spacing-lg: 3rem;
+            }
+
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .service-card,
+            .info-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">BARBERS</div>
+            <ul class="nav-menu">
+                <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                <li><a href="#ubicacion" class="nav-link">Ubicación</a></li>
+            </ul>
+            <a href="https://wa.me/5493415990259?text=Hola!%20Quiero%20reservar%20un%20turno" class="nav-cta"
+                target="_blank">Reservar</a>
+            <button class="mobile-menu-toggle" aria-label="Menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+                alt="Barbers Rosario Logo" class="hero-logo" style="display: none;">
+            <h1 class="hero-title">BARBERS</h1>
+            <p class="hero-subtitle">ROSARIO</p>
+            <p class="hero-tagline">
+                Más que una barbería. Una experiencia premium donde el estilo se encuentra con la pasión.
+                Disfrutá de fútbol mientras transformamos tu look.
+            </p>
+            <div class="hero-cta-group">
+                <a href="https://wa.me/5493415990259?text=Hola!%20Quiero%20reservar%20un%20turno" class="btn-primary"
+                    target="_blank">
+                    <span>💬</span> Reservá tu turno
+                </a>
+                <a href="tel:+5493415990259" class="btn-secondary">
+                    <span>📞</span> Llamar ahora
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+        <div class="promo-content">
+            <h3>🏆 SOCIOS: 20% OFF en servicios + 10% OFF en productos 🏆</h3>
+            <p>Beneficios exclusivos con carnet de socio vigente</p>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section class="section section-dark" id="servicios">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-subtitle">Nuestros Servicios</p>
+                <h2 class="section-title">Experiencias Premium</h2>
+                <p class="section-description">
+                    Desde cortes clásicos hasta servicios VIP completos. Cada servicio está diseñado
+                    para brindarte la mejor experiencia.
+                </p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">✂️</div>
+                    <h3>Barbers Basic</h3>
+                    <p>Corte de cabello profesional con técnicas modernas y acabado impecable.</p>
+                    <a href="https://wa.me/5493415990259?text=Hola!%20Quiero%20reservar%20Barbers%20Basic"
+                        class="service-cta" target="_blank">
+                        Reservar →
+                    </a>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">💈</div>
+                    <h3>Barbers Premium</h3>
+                    <p>Corte de cabello + Barba. El combo perfecto para un look completo.</p>
+                    <a href="https://wa.me/5493415990259?text=Hola!%20Quiero%20reservar%20Barbers%20Premium"
+                        class="service-cta" target="_blank">
+                        Reservar →
+                    </a>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">✨</div>
+                    <h3>Barbers SPA</h3>
+                    <p>Corte de cabello + Exfoliación. Cuidado total para tu imagen.</p>
+                    <a href="https://wa.me/5493415990259?text=Hola!%20Quiero%20reservar%20Barbers%20SPA"
+                        class="service-cta" target="_blank">
+                        Reservar →
+                    </a>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">👑</div>
+                    <h3>Barbers VIP</h3>
+                    <p>Cabello + Barba + Exfoliación. El servicio más completo y lujoso.</p>
+                    <a href="https://wa.me/5493415990259?text=Hola!%20Quiero%20reservar%20Barbers%20VIP"
+                        class="service-cta" target="_blank">
+                        Reservar →
+                    </a>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">🎨</div>
+                    <h3>Barbers Color</h3>
+                    <p>Color, mechitas y corte personalizado para un estilo único.</p>
+                    <a href="https://wa.me/5493415990259?text=Hola!%20Quiero%20reservar%20Barbers%20Color"
+                        class="service-cta" target="_blank">
+                        Reservar →
+                    </a>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">⚡</div>
+                    <h3>Barba Express</h3>
+                    <p>Perfilado y arreglo rápido de barba cuando tenés poco tiempo.</p>
+                    <a href="https://wa.me/5493415990259?text=Hola!%20Quiero%20reservar%20Barba%20Express"
+                        class="service-cta" target="_blank">
+                        Reservar →
+                    </a>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">👁️</div>
+                    <h3>Cejas</h3>
+                    <p>Diseño y perfilado profesional de cejas para completar tu look.</p>
+                    <a href="https://wa.me/5493415990259?text=Hola!%20Quiero%20reservar%20Cejas" class="service-cta"
+                        target="_blank">
+                        Reservar →
+                    </a>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">🎭</div>
+                    <h3>Líneas / Diseños</h3>
+                    <p>Diseños personalizados y creativos para destacar tu estilo.</p>
+                    <a href="https://wa.me/5493415990259?text=Hola!%20Quiero%20reservar%20Líneas/Diseños"
+                        class="service-cta" target="_blank">
+                        Reservar →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner 1 -->
+    <section class="cta-banner">
+        <div class="cta-banner-content fade-in">
+            <h2>¿Listo para tu transformación?</h2>
+            <p>Reservá tu turno y experimentá el mejor servicio de barbería en Rosario</p>
+            <a href="https://wa.me/5493415990259?text=Hola!%20Quiero%20reservar%20un%20turno" class="btn-primary"
+                target="_blank">
+                <span>💬</span> Reservar por WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="nosotros">
+        <div class="container">
+            <div class="about-content fade-in">
+                <p class="section-subtitle">Sobre Nosotros</p>
+                <h2>FutPool</h2>
+                <p>
+                    Somos más que una barbería tradicional. En <span class="highlight">Barbers Rosario</span>,
+                    creamos una experiencia única donde el estilo profesional se combina con la pasión por el fútbol.
+                </p>
+                <p>
+                    Mientras esperás tu turno, disfrutá de un partido en nuestras pantallas.
+                    Transformamos el tiempo de espera en momentos de entretenimiento y pasión futbolera.
+                </p>
+                <p>
+                    Somos <span class="highlight">BARBERS ROSARIO</span> - Donde el estilo y la pasión se encuentran.
+                </p>
+                <div style="margin-top: 2.5rem;">
+                    <a href="https://wa.me/5493415990259?text=Hola!%20Quiero%20vivir%20la%20experiencia%20Barbers"
+                        class="btn-primary" target="_blank">
+                        <span>⚽</span> Viví la experiencia
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="section section-dark">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-subtitle">Información</p>
+                <h2 class="section-title">Datos Importantes</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-card fade-in">
+                    <div class="info-icon">🕐</div>
+                    <h3>Horarios</h3>
+                    <p>Lunes a Sábado<br><strong>10:00 - 20:00 hs</strong></p>
+                </div>
+                <div class="info-card fade-in">
+                    <div class="info-icon">💳</div>
+                    <h3>Formas de Pago</h3>
+                    <p>Efectivo<br>Tarjeta (Débito, QR)<br>Todas las formas</p>
+                </div>
+                <div class="info-card fade-in">
+                    <div class="info-icon">📱</div>
+                    <h3>Contacto</h3>
+                    <p>
+                        <a href="https://wa.me/5493415990259" target="_blank">
+                            +54 341 599-0259
+                        </a>
+                        <br>WhatsApp disponible<br>¡Reservá ahora!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner 2 -->
+    <section class="cta-banner" style="background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);">
+        <div class="cta-banner-content fade-in">
+            <h2 style="color: var(--black);">🎁 Promociones Exclusivas para Socios 🎁</h2>
+            <p style="color: var(--black); font-weight: 600;">20% de descuento en todos los servicios + 10% en productos
+            </p>
+            <a href="https://wa.me/5493415990259?text=Hola!%20Quiero%20información%20sobre%20las%20promociones%20para%20socios"
+                class="btn-primary" target="_blank" style="background: var(--black); color: var(--gold);">
+                <span>🏆</span> Consultá promociones
+            </a>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="section" id="ubicacion">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-subtitle">Ubicación</p>
+                <h2 class="section-title">Barbers Rosario by Coco</h2>
+                <p class="section-description">📍 San Martín 1244, Rosario - Santa Fe</p>
+            </div>
+            <div class="map-container fade-in">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3348.2162843858785!2d-60.64099708481486!3d-32.94387238092576!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95b7ab0b3e6d7b0d%3A0x0!2zMzLCsDU2JzM3LjkiUyA2MMKwMzgnMTguMCJX!5e0!3m2!1ses!2sar!4v1234567890123"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <div style="margin-top: 2.5rem; text-align: center;">
+                <a href="https://www.google.com/maps/dir//San+Mart%C3%ADn+1244,+Rosario,+Santa+Fe" class="btn-secondary"
+                    target="_blank">
+                    <span>🗺️</span> Cómo llegar
+                </a>
+                <a href="https://wa.me/5493415990259?text=Hola!%20Necesito%20información%20sobre%20la%20ubicación"
+                    class="btn-secondary" target="_blank" style="margin-left: 1rem;">
+                    <span>💬</span> Consultar ubicación
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>BARBERS ROSARIO</h4>
+                    <p>La experiencia premium en barbería que estabas buscando. Estilo, calidad y pasión en cada
+                        servicio.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/barbersrosario/" class="social-link" target="_blank"
+                            aria-label="Instagram">📷</a>
+                        <a href="https://www.facebook.com/barbersrosario/" class="social-link" target="_blank"
+                            aria-label="Facebook">👥</a>
+                        <a href="https://wa.me/5493415990259" class="social-link" target="_blank"
+                            aria-label="WhatsApp">💬</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Servicios</h4>
+                    <p><a href="#servicios">Barbers Basic</a></p>
+                    <p><a href="#servicios">Barbers Premium</a></p>
+                    <p><a href="#servicios">Barbers SPA</a></p>
+                    <p><a href="#servicios">Barbers VIP</a></p>
+                    <p><a href="#servicios">Barbers Color</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>📍 San Martín 1244</p>
+                    <p>Rosario, Santa Fe</p>
+                    <p>📞 +54 341 599-0259</p>
+                    <p>🕐 Lun - Sáb: 10:00 - 20:00</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Reservá ahora</h4>
+                    <p style="margin-bottom: 1.5rem;">No pierdas tiempo, asegurá tu turno y transformá tu estilo.</p>
+                    <a href="https://wa.me/5493415990259?text=Hola!%20Quiero%20reservar%20un%20turno"
+                        class="btn-primary" target="_blank" style="display: inline-block;">
+                        Reservar turno
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Barbers Rosario. Todos los derechos reservados.</p>
+                <p style="margin-top: 0.5rem;">Diseñado con pasión y estilo profesional</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/5493415990259?text=Hola!%20Quiero%20reservar%20un%20turno" target="_blank"
+            aria-label="WhatsApp">
+            💬
+        </a>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navHeight = document.querySelector('.navbar').offsetHeight;
+                    const targetPosition = target.offsetTop - navHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll indicator
+        document.querySelector('.scroll-indicator')?.addEventListener('click', () => {
+            window.scrollTo({
+                top: window.innerHeight,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+
+</html>
